@@ -14,10 +14,16 @@ for item in allItems:
 
 # Heap babyyy
 commonitems = heapq.nlargest(3, itemCount.items(), lambda singleItemCount: singleItemCount[1])
+scarceItems = heapq.nsmallest(3, itemCount.items(), lambda singleItemCount: singleItemCount[1])
 
 # finally
-answer = 1
+commonProduct = 1
 for item in commonitems:
-    answer *= item[0]
+    commonProduct *= item[0]
 
-print(answer)
+scarceProduct = 1
+for item in scarceItems:
+    scarceProduct *= item[0]
+
+print("Product of common items:", commonProduct)
+print("Product of scarce items:", scarceProduct)
